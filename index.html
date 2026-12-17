@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบยื่นคำร้องขออนุญาตออกจากวิทยาลัย — วิทยาลัยเทคโนโลยีขอนแก่น (P.TECH)</title>
+  <meta name="description" content="ระบบยื่นคำร้องขออนุญาตออกจากวิทยาลัยและติดตามสถานะออนไลน์ สำหรับนักศึกษา ปวช. / ปวส. และบุคลากร วิทยาลัยเทคโนโลยีขอนแก่น (P.TECH) จังหวัดขอนแก่น" />
+  <link rel="icon" type="image/png" href="assets/ptech-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Frosted Glass Navbar (tkk.ac.th style) -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#submit" class="brand" id="brand-home">
+          <div class="crest">
+            <img src="assets/ptech-logo.png" alt="ตราวิทยาลัยเทคโนโลยีขอนแก่น" class="crest-img" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="universityTitle">วิทยาลัยเทคโนโลยีขอนแก่น</span>
+            <span class="brand-subtitle" data-i18n="portalSubtitle">KHONKAEN TECHNOLOGY COLLEGE</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-tab active" data-view="submit" data-i18n="navSubmit">ขออนุญาตออกจากวิทยาลัย</button>
+          <button type="button" class="nav-tab" data-view="track" data-i18n="navTrack">ติดตามสถานะ</button>
+          <button type="button" class="nav-tab" data-view="guide" data-i18n="navGuide">ระเบียบและขั้นตอน</button>
+        </nav>
+
+        <div class="header-right">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="th">ไทย</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a href="https://tkk.ac.th/" target="_blank" rel="noopener noreferrer" class="hub-pill">
+            <span class="hub-dot" aria-hidden="true"></span>
+            <span data-i18n="mainSiteLink">เว็บไซต์หลัก ↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner matching tkk.ac.th aesthetic -->
+    <section class="tkk-hero">
+      <div class="hero-glow-blue" aria-hidden="true"></div>
+      <div class="hero-glow-orange" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span data-i18n="heroEyebrow">#สายอาชีพพรีเมียมขอนแก่น • งานปกครองและทะเบียน</span>
+        </div>
+
+        <h1 class="hero-heading">
+          <span data-i18n="heroHeadingTop">ระบบคำร้องขออนุญาตออกจากวิทยาลัย</span>
+          <span class="hero-gradient-text" data-i18n="heroHeadingHighlight">วิทยาลัยเทคโนโลยีขอนแก่น</span>
+        </h1>
+
+        <p class="hero-lead" data-i18n="heroDesc">
+          ทักษะเด่น เน้นคุณธรรม นำเทคโนโลยี — บริการยื่นคำร้องขออนุญาตออกจากวิทยาลัยสำหรับนักเรียน/นักศึกษา (ปวช. / ปวส.) และบุคลากร ตรวจสอบการรับรอง และพิมพ์บัตร/เอกสารขออนุญาตได้ทันที
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn-pill-orange" id="hero-start-btn">
+            <span data-i18n="heroCtaSubmit">ยื่นคำร้องขออนุญาต</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn-pill-glass" id="hero-track-btn">
+            <span data-i18n="heroCtaTrack">ติดตามสถานะคำร้อง</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="hero-stats-bar" aria-label="ขั้นตอนการดำเนินการ">
+          <div class="hero-stat-item">
+            <strong class="stat-accent">01</strong>
+            <span data-i18n="heroStep1">กรอกข้อมูลคำร้อง</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong class="stat-accent">02</strong>
+            <span data-i18n="heroStep2">ตรวจสอบภาระผูกพัน</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>03</strong>
+            <span data-i18n="heroStep3">ลงนามอิเล็กทรอนิกส์</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong class="stat-accent">04</strong>
+            <span data-i18n="heroStep4">พิมพ์ PDF / ติดตามผล</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Rounded Overlap Sheet (tkk.ac.th section transition) -->
+    <main class="sheet-surface" id="portal-workspace">
+      <div class="container main-content">
+        <!-- VIEW 1: SUBMIT REQUEST -->
+        <section id="view-submit" class="view-panel active" aria-labelledby="submit-heading">
+          <div class="portal-notice" id="static-mode-notice">
+            <span class="notice-badge" data-i18n="noticeBadge">คำแนะนำ</span>
+            <p id="mode-notice-text" data-i18n="staticNotice">
+              ข้อมูลคำร้องจะถูกบันทึกไว้ในเบราว์เซอร์ของคุณเพื่อติดตามสถานะ และสามารถสั่งพิมพ์เป็นเอกสาร PDF ทางการเพื่อยื่นต่อฝ่ายงานทะเบียนและวัดผล วิทยาลัยเทคโนโลยีขอนแก่น
+            </p>
+          </div>
+
+          <!-- Applicant Category Switcher -->
+          <div class="card role-card">
+            <div class="role-header">
+              <div>
+                <h2 id="submit-heading" data-i18n="selectRoleHeading">1. เลือกประเภทคำร้องขออนุญาตออกจากวิทยาลัย</h2>
+                <p class="muted" data-i18n="selectRoleDesc">กรุณาเลือกว่าคุณต้องการยื่นคำร้องในฐานะนักเรียน/นักศึกษา (ปวช. / ปวส.) หรือบุคลากร/ครูผู้สอน</p>
+              </div>
+              <div class="draft-indicator" id="draft-status" aria-live="polite"></div>
+            </div>
+
+            <div class="role-grid" role="radiogroup" aria-label="ประเภทคำร้อง">
+              <button type="button" class="role-option active" data-role="student" aria-pressed="true">
+                <div class="role-icon">🎓</div>
+                <div class="role-meta">
+                  <strong data-i18n="roleStudentTitle">นักเรียน / นักศึกษา — ขออนุญาตออกจากวิทยาลัย</strong>
+                  <span data-i18n="roleStudentSub">ระดับประกาศนียบัตรวิชาชีพ (ปวช.) และ ปวส.</span>
+                </div>
+              </button>
+              <button type="button" class="role-option" data-role="staff" aria-pressed="false">
+                <div class="role-icon">🏛️</div>
+                <div class="role-meta">
+                  <strong data-i18n="roleStaffTitle">ครูผู้สอน / บุคลากร — ขออนุญาตออกจากวิทยาลัย</strong>
+                  <span data-i18n="roleStaffSub">คณาจารย์ ครูผู้สอน และเจ้าหน้าที่สายสนับสนุน</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Stepper (Filter-pill inspired) -->
+          <div class="stepper" role="tablist" aria-label="ขั้นตอนการกรอกคำร้อง">
+            <button type="button" class="stepper-item active" data-step="1">
+              <span class="stepper-dot">1</span>
+              <span class="stepper-text" data-i18n="step1Title">ข้อมูลผู้ยื่นคำร้อง</span>
+            </button>
+            <button type="button" class="stepper-item" data-step="2">
+              <span class="stepper-dot">2</span>
+              <span class="stepper-text" data-i18n="step2Title">รายละเอียดการขออนุญาต</span>
+            </button>
+            <button type="button" class="stepper-item" data-step="3">
+              <span class="stepper-dot">3</span>
+              <span class="stepper-text" data-i18n="step3Title">การรับรองและลงนาม</span>
+            </button>
+            <button type="button" class="stepper-item" data-step="4">
+              <span class="stepper-dot">4</span>
+              <span class="stepper-text" data-i18n="step4Title">ตรวจสอบและยื่นคำร้อง</span>
+            </button>
+          </div>
+
+          <form id="resignation-form" novalidate>
+            <!-- STEP 1: APPLICANT DETAILS -->
+            <div class="card form-step active" data-step="1">
+              <div class="card-header">
+                <h3 data-i18n="sec1Heading">ข้อมูลผู้ยื่นคำร้อง</h3>
+                <p class="muted" data-i18n="sec1Sub">ระบุรหัสประจำตัว สาขาวิชา และข้อมูลติดต่อของคุณให้ถูกต้อง</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fullName"><span data-i18n="lblFullName">ชื่อ–นามสกุล (พร้อมคำนำหน้า)</span> <span class="req">*</span></label>
+                  <input type="text" id="fullName" name="fullName" required placeholder="เช่น นายสมชาย ใจดี" />
+                  <span class="field-error" data-error-for="fullName"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="universityId">
+                    <span id="lbl-univ-id" data-i18n="lblStudentId">รหัสนักศึกษา</span> <span class="req">*</span>
+                  </label>
+                  <input type="text" id="universityId" name="universityId" required placeholder="เช่น 6620101045" />
+                  <span class="field-error" data-error-for="universityId"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="nationalId"><span data-i18n="lblNationalId">เลขบัตรประชาชน / หนังสือเดินทาง (4 หลักท้ายหรืออ้างอิง)</span> <span class="req">*</span></label>
+                  <input type="text" id="nationalId" name="nationalId" required maxlength="20" placeholder="เช่น XXXX-XXXX-1234" />
+                  <span class="field-error" data-error-for="nationalId"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="faculty"><span data-i18n="lblFaculty">สาขาวิชา / ฝ่ายงาน</span> <span class="req">*</span></label>
+                  <select id="faculty" name="faculty" required></select>
+                  <span class="field-error" data-error-for="faculty"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="programOrPosition">
+                    <span id="lbl-program" data-i18n="lblProgram">สาขางาน / กลุ่มเรียน</span> <span class="req">*</span>
+                  </label>
+                  <input type="text" id="programOrPosition" name="programOrPosition" required placeholder="เช่น เทคโนโลยีสารสนเทศ (IT) ห้อง 1" />
+                  <span class="field-error" data-error-for="programOrPosition"></span>
+                </div>
+
+                <div class="form-field" id="field-academic-level">
+                  <label for="academicLevel">
+                    <span id="lbl-level" data-i18n="lblLevel">ระดับชั้น / ชั้นปี</span> <span class="req">*</span>
+                  </label>
+                  <select id="academicLevel" name="academicLevel" required></select>
+                  <span class="field-error" data-error-for="academicLevel"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="email"><span data-i18n="lblEmail">อีเมลติดต่อ</span> <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="name@tkk.ac.th" />
+                  <span class="field-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="phone"><span data-i18n="lblPhone">เบอร์โทรศัพท์มือถือ</span> <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" required placeholder="เช่น 081-234-5678" />
+                  <span class="field-error" data-error-for="phone"></span>
+                </div>
+              </div>
+
+              <div class="form-actions end">
+                <button type="button" class="btn btn-primary next-step" data-next="2" data-i18n="btnNext">ถัดไป →</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: EXIT PERMISSION DETAILS -->
+            <div class="card form-step" data-step="2">
+              <div class="card-header">
+                <h3 data-i18n="sec2Heading">รายละเอียดการขออนุญาตออกจากวิทยาลัย</h3>
+                <p class="muted" data-i18n="sec2Sub">ระบุวันที่ เวลาที่ขออนุญาต เหตุผล และผู้ติดต่อประสานงาน</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="effectiveDate"><span data-i18n="lblEffectiveDate">วันที่ขออนุญาตออกจากวิทยาลัย</span> <span class="req">*</span></label>
+                  <input type="date" id="effectiveDate" name="effectiveDate" required />
+                  <span class="field-error" data-error-for="effectiveDate"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="termOrNotice">
+                    <span id="lbl-term" data-i18n="lblTerm">ช่วงเวลาที่ขออนุญาต / เวลากลับ</span> <span class="req">*</span>
+                  </label>
+                  <input type="text" id="termOrNotice" name="termOrNotice" required placeholder="เช่น 10:30–13:00 น. หรือตลอดวัน" />
+                  <span class="field-error" data-error-for="termOrNotice"></span>
+                </div>
+
+                <div class="form-field full-width">
+                  <label for="reasonCategory"><span data-i18n="lblReasonCat">เหตุผลหลักในการขออนุญาตออกจากวิทยาลัย</span> <span class="req">*</span></label>
+                  <select id="reasonCategory" name="reasonCategory" required></select>
+                  <span class="field-error" data-error-for="reasonCategory"></span>
+                </div>
+
+                <div class="form-field full-width">
+                  <label for="reasonDetail"><span data-i18n="lblReasonDetail">คำชี้แจงเพิ่มเติม / รายละเอียดสถานที่ปลายทาง</span> <span class="req">*</span></label>
+                  <textarea id="reasonDetail" name="reasonDetail" rows="4" required placeholder="โปรดระบุรายละเอียดเหตุผลและสถานที่ในการขออนุญาตออกจากวิทยาลัย..."></textarea>
+                  <span class="field-error" data-error-for="reasonDetail"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="advisorName">
+                    <span id="lbl-advisor" data-i18n="lblAdvisor">ชื่อครูที่ปรึกษา</span> <span class="req">*</span>
+                  </label>
+                  <input type="text" id="advisorName" name="advisorName" required placeholder="เช่น อ.ณัฐพงษ์ ศรีขอนแก่น" />
+                  <span class="field-error" data-error-for="advisorName"></span>
+                </div>
+
+                <div class="form-field" id="field-guardian">
+                  <label for="guardianContact">
+                    <span id="lbl-guardian" data-i18n="lblGuardian">ชื่อผู้ปกครองและเบอร์โทรติดต่อ</span> <span class="req">*</span>
+                  </label>
+                  <input type="text" id="guardianContact" name="guardianContact" required placeholder="เช่น นางมาลี ใจดี (089-111-2222)" />
+                  <span class="field-error" data-error-for="guardianContact"></span>
+                </div>
+
+                <div class="form-field full-width">
+                  <label for="forwardingAddress"><span data-i18n="lblAddress">ที่อยู่สำหรับจัดส่งเอกสาร (ขอนแก่น / ต่างจังหวัด)</span> <span class="req">*</span></label>
+                  <input type="text" id="forwardingAddress" name="forwardingAddress" required placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัดขอนแก่น 40000" />
+                  <span class="field-error" data-error-for="forwardingAddress"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary prev-step" data-prev="1" data-i18n="btnBack">← ย้อนกลับ</button>
+                <button type="button" class="btn btn-primary next-step" data-next="3" data-i18n="btnNext">ถัดไป →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: CLEARANCE & SIGNATURE -->
+            <div class="card form-step" data-step="3">
+              <div class="card-header">
+                <h3 data-i18n="sec3Heading">การตรวจสอบภาระผูกพันและลงลายมือชื่อ</h3>
+                <p class="muted" data-i18n="sec3Sub">ยืนยันการคืนทรัพย์สิน/เอกสารของวิทยาลัยและลงนามอิเล็กทรอนิกส์</p>
+              </div>
+
+              <div class="clearance-box">
+                <h4 data-i18n="clearanceTitle">รายการตรวจสอบก่อนออกจากวิทยาลัย</h4>
+                <p class="muted small" data-i18n="clearanceHint">ทำเครื่องหมายในรายการที่คุณดำเนินการเรียบร้อยแล้วหรือรับทราบก่อนยื่นคำร้อง</p>
+
+                <div class="checklist-grid">
+                  <label class="check-card">
+                    <input type="checkbox" name="clearLibrary" id="clearLibrary" />
+                    <div>
+                      <strong data-i18n="chkLibraryTitle">การแจ้งครูที่ปรึกษา / ครูประจำวิชา</strong>
+                      <span data-i18n="chkLibraryDesc">ได้แจ้งเหตุผลและความจำเป็นต่อครูที่ปรึกษาหรือครูผู้สอนในคาบเรียนแล้ว</span>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="clearFinance" id="clearFinance" />
+                    <div>
+                      <strong data-i18n="chkFinanceTitle">การแจ้งผู้ปกครองรับทราบ</strong>
+                      <span data-i18n="chkFinanceDesc">ผู้ปกครองหรือผู้ติดต่อฉุกเฉินรับทราบการขออนุญาตออกจากวิทยาลัยแล้ว</span>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="clearAssets" id="clearAssets" />
+                    <div>
+                      <strong data-i18n="chkAssetsTitle">การแสดงบัตรประจำตัว / จุดตรวจรักษาความปลอดภัย</strong>
+                      <span data-i18n="chkAssetsDesc">พร้อมแสดงเอกสารคำร้องและบัตรประจำตัวต่อเจ้าหน้าที่ป้อมยามก่อนออกจากวิทยาลัย</span>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="clearConsultation" id="clearConsultation" />
+                    <div>
+                      <strong data-i18n="chkConsultTitle">ความรับผิดชอบด้านการเรียน / งานที่ได้รับมอบหมาย</strong>
+                      <span data-i18n="chkConsultDesc">ได้ตรวจสอบคาบเรียน หรืองานที่รับผิดชอบก่อนออกจากบริเวณวิทยาลัยแล้ว</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="upload-box">
+                <label for="supportingFiles" class="upload-label">
+                  <strong data-i18n="uploadTitle">เอกสารแนบประกอบคำร้อง (ถ้ามี)</strong>
+                  <span class="muted small" data-i18n="uploadDesc">เลือกไฟล์ PDF/JPG/PNG เพื่อบันทึกชื่อเอกสารอ้างอิง (เช่น หนังสือยินยอมผู้ปกครอง ใบรับรองแพทย์)</span>
+                </label>
+                <input type="file" id="supportingFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <ul id="file-list" class="file-list"></ul>
+              </div>
+
+              <div class="signature-section">
+                <div class="signature-header">
+                  <div>
+                    <h4><span data-i18n="sigTitle">ลายมือชื่อผู้ยื่นคำร้อง</span> <span class="req">*</span></h4>
+                    <p class="muted small" data-i18n="sigHint">ลงลายมือชื่อในกรอบด้านล่างด้วยเมาส์หรือหน้าจอสัมผัส</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clear-signature" data-i18n="btnClearSig">ล้างลายเซ็น</button>
+                </div>
+                <div class="signature-pad-wrap">
+                  <canvas id="signature-pad" width="680" height="170"></canvas>
+                </div>
+                <span class="field-error" data-error-for="signature"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary prev-step" data-prev="2" data-i18n="btnBack">← ย้อนกลับ</button>
+                <button type="button" class="btn btn-primary next-step" data-next="4" data-i18n="btnReview">ตรวจสอบสรุป →</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: REVIEW & SUBMIT -->
+            <div class="card form-step" data-step="4">
+              <div class="card-header">
+                <h3 data-i18n="sec4Heading">ตรวจสอบข้อมูลและคำรับรอง</h3>
+                <p class="muted" data-i18n="sec4Sub">กรุณาตรวจสอบความถูกต้องของข้อมูลทั้งหมดก่อนกดยื่นคำร้อง</p>
+              </div>
+
+              <div id="review-summary" class="review-summary"></div>
+
+              <label class="declaration-box">
+                <input type="checkbox" id="declaration" name="declaration" required />
+                <span data-i18n="declarationText">
+                  ข้าพเจ้าขอรับรองว่าข้อมูลทั้งหมดในคำร้องขออนุญาตออกจากวิทยาลัยฉบับนี้เป็นความจริงทุกประการ และจะปฏิบัติตามระเบียบของวิทยาลัยเทคโนโลยีขอนแก่น (P.TECH) รวมถึงแสดงเอกสารต่อจุดตรวจก่อนออกนอกสถานศึกษา
+                </span>
+              </label>
+              <span class="field-error" data-error-for="declaration"></span>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary prev-step" data-prev="3" data-i18n="btnBack">← ย้อนกลับ</button>
+                <div class="action-group">
+                  <button type="button" class="btn btn-outline" id="btn-reset-form" data-i18n="btnClearDraft">ล้างแบบฟอร์ม</button>
+                  <button type="submit" class="btn btn-gold" id="btn-submit-request" data-i18n="btnSubmitFinal">ยื่นคำร้องขออนุญาต</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- SUBMISSION CONFIRMATION PANEL -->
+          <div id="submission-success" class="card success-card hidden" aria-live="polite">
+            <div class="success-badge">✓</div>
+            <h2 data-i18n="successHeading">ยื่นคำร้องขออนุญาตออกจากวิทยาลัยเรียบร้อยแล้ว</h2>
+            <p class="muted" data-i18n="successDesc">
+              ระบบได้บันทึกคำร้องขออนุญาตออกจากวิทยาลัยของคุณสำหรับวิทยาลัยเทคโนโลยีขอนแก่น (P.TECH) เรียบร้อยแล้ว กรุณาบันทึกรหัสอ้างอิงและพิมพ์แบบฟอร์มทางการแสดงต่อเจ้าหน้าที่
+            </p>
+
+            <div class="ref-box">
+              <span data-i18n="lblRefCode">รหัสอ้างอิงคำร้อง</span>
+              <strong id="generated-ref-id">PTU-KK-2569-0000</strong>
+            </div>
+
+            <div class="success-actions">
+              <button type="button" class="btn btn-primary" id="btn-preview-doc" data-i18n="btnPreviewForm">ดูตัวอย่างเอกสารทางการ</button>
+              <button type="button" class="btn btn-gold" id="btn-print-doc" data-i18n="btnPrintPdf">พิมพ์ / บันทึกเป็น PDF</button>
+              <button type="button" class="btn btn-outline" id="btn-go-track" data-i18n="btnTrackThis">ติดตามสถานะคำร้องนี้</button>
+              <button type="button" class="btn btn-ghost" id="btn-new-request" data-i18n="btnNewRequest">ยื่นคำร้องใหม่</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: TRACK STATUS -->
+        <section id="view-track" class="view-panel" aria-labelledby="track-heading">
+          <div class="card">
+            <div class="card-header">
+              <h2 id="track-heading" data-i18n="trackHeading">ติดตามสถานะคำร้อง</h2>
+              <p class="muted" data-i18n="trackSub">กรอกรหัสอ้างอิง (เช่น PTU-KK-2569-1042) หรือรหัสนักศึกษา/รหัสบุคลากร เพื่อตรวจสอบความคืบหน้า</p>
+            </div>
+
+            <form id="track-search-form" class="track-search-bar">
+              <input type="text" id="track-query" placeholder="PTU-KK-2569-1042" aria-label="รหัสอ้างอิง" />
+              <button type="submit" class="btn btn-primary" data-i18n="btnSearchTrack">ตรวจสอบสถานะ</button>
+            </form>
+
+            <div class="quick-refs" id="quick-refs-wrap">
+              <span class="muted small" data-i18n="recentAndDemo">รหัสอ้างอิงที่บันทึกไว้และตัวอย่าง:</span>
+              <div id="quick-ref-pills" class="pill-list"></div>
+            </div>
+          </div>
+
+          <div id="track-result" class="card hidden"></div>
+        </section>
+
+        <!-- VIEW 3: GUIDELINES & FAQ -->
+        <section id="view-guide" class="view-panel" aria-labelledby="guide-heading">
+          <div class="guide-grid">
+            <div class="card">
+              <h2 id="guide-heading" data-i18n="guideTitle">ระเบียบและขั้นตอนการขออนุญาตออกจากวิทยาลัย</h2>
+              <p class="muted" data-i18n="guideIntro">แนวปฏิบัติสำหรับวิทยาลัยเทคโนโลยีขอนแก่น (P.TECH) จังหวัดขอนแก่น</p>
+
+              <div class="guide-list">
+                <article class="guide-item">
+                  <h3 data-i18n="g1Title">การขออนุญาตออกจากวิทยาลัยของนักเรียน/นักศึกษา (ปวช. / ปวส.)</h3>
+                  <p data-i18n="g1Body">นักเรียน/นักศึกษาที่ประสงค์จะออกนอกบริเวณวิทยาลัยในเวลาเรียน ต้องแจ้งครูที่ปรึกษาและผู้ปกครองรับทราบ พร้อมยื่นเอกสารคำร้องต่อฝ่ายปกครองหรืองานทะเบียนก่อนออกจากวิทยาลัย</p>
+                </article>
+                <article class="guide-item">
+                  <h3 data-i18n="g2Title">การขออนุญาตออกจากวิทยาลัยของครูผู้สอนและบุคลากร</h3>
+                  <p data-i18n="g2Body">ครูผู้สอนและเจ้าหน้าที่ที่ออกปฏิบัติงานนอกสถานที่หรือมีธุระจำเป็นในเวลาราชการ ควรแจ้งหัวหน้าแผนกหรือผู้บังคับบัญชาทราบล่วงหน้าและบันทึกเวลาเข้า–ออกให้เรียบร้อย</p>
+                </article>
+                <article class="guide-item">
+                  <h3 data-i18n="g3Title">การตรวจสอบและแสดงบัตรอนุญาตหน้าประตูวิทยาลัย</h3>
+                  <p data-i18n="g3Body">เมื่อได้รับอนุมัติครบทุกขั้นตอน สามารถแสดงรหัสอ้างอิงหรือแบบฟอร์มที่สั่งพิมพ์จากระบบต่อเจ้าหน้าที่รักษาความปลอดภัยบริเวณทางออกของวิทยาลัยได้ทันที</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="card contact-card">
+              <h3 data-i18n="contactTitle">ติดต่อวิทยาลัยเทคโนโลยีขอนแก่น</h3>
+              <p class="muted" data-i18n="contactSub">ต้องการความช่วยเหลือเรื่องการเคลียร์ภาระหรือเอกสารด่วน</p>
+
+              <dl class="contact-details">
+                <div>
+                  <dt data-i18n="cOfficeLbl">หน่วยงาน</dt>
+                  <dd id="cfg-office">งานทะเบียนและวัดผล / ฝ่ายทรัพยากรบุคคล</dd>
+                </div>
+                <div>
+                  <dt data-i18n="cCampusLbl">ที่ตั้ง</dt>
+                  <dd id="cfg-campus">123 หมู่ 14 ถนนมิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000</dd>
+                </div>
+                <div>
+                  <dt data-i18n="cEmailLbl">อีเมล</dt>
+                  <dd><a id="cfg-email" href="mailto:sarabun@tkk.ac.th">sarabun@tkk.ac.th</a></dd>
+                </div>
+                <div>
+                  <dt data-i18n="cPhoneLbl">โทรศัพท์</dt>
+                  <dd id="cfg-phone">043-237463</dd>
+                </div>
+                <div>
+                  <dt data-i18n="cHoursLbl">เวลาทำการ</dt>
+                  <dd id="cfg-hours">จันทร์–ศุกร์ เวลา 08:00–16:30 น.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Pre-Footer Pastel CTA Band matching tkk.ac.th -->
+      <section class="prefooter-cta">
+        <div class="container prefooter-inner">
+          <div>
+            <h2 data-i18n="ctaHeading">ต้องการคำปรึกษาหรือติดต่อฝ่ายทะเบียน?</h2>
+            <p class="muted" data-i18n="ctaSub">ติดต่องานทะเบียนและวัดผล วิทยาลัยเทคโนโลยีขอนแก่น (P.TECH) ในวันและเวลาราชการ</p>
+          </div>
+          <div class="prefooter-actions">
+            <a href="tel:043237463" class="btn-pill-orange">
+              <span data-i18n="ctaCall">โทร 043-237463</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://tkk.ac.th/contact" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-pill-outline" data-i18n="ctaContact">
+              ติดต่อวิทยาลัย
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dark Slate-950 Footer matching tkk.ac.th -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-logo-row">
+            <img src="assets/ptech-logo.png" alt="ตราวิทยาลัยเทคโนโลยีขอนแก่น" class="footer-logo-img" />
+            <div>
+              <strong data-i18n="footerOrg">วิทยาลัยเทคโนโลยีขอนแก่น</strong>
+              <span>KHONKAEN TECHNOLOGY COLLEGE (P.TECH)</span>
+            </div>
+          </div>
+          <p class="footer-motto" data-i18n="footerMotto">ทักษะเด่น เน้นคุณธรรม นำเทคโนโลยี — สถานศึกษาอาชีวศึกษาชั้นนำจังหวัดขอนแก่น</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerLinksTitle">เมนูลัด</h4>
+          <ul>
+            <li><a href="https://tkk.ac.th/" target="_blank" rel="noopener noreferrer" data-i18n="fLinkHome">หน้าแรกวิทยาลัย</a></li>
+            <li><a href="https://tkk.ac.th/about" target="_blank" rel="noopener noreferrer" data-i18n="fLinkAbout">รู้จักวิทยาลัย</a></li>
+            <li><a href="https://tkk.ac.th/calendar" target="_blank" rel="noopener noreferrer" data-i18n="fLinkCalendar">ปฏิทินการศึกษา</a></li>
+            <li><a href="https://tkk.ac.th/contact" target="_blank" rel="noopener noreferrer" data-i18n="fLinkContact">ติดต่อเรา</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerContactTitle">ติดต่อวิทยาลัย</h4>
+          <p id="footer-address">123 หมู่ 14 ถนนมิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000</p>
+          <p>Tel: <a href="tel:043237463">043-237463</a></p>
+          <p>Email: <a href="mailto:sarabun@tkk.ac.th">sarabun@tkk.ac.th</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerSocialTitle">ติดตาม P.TECH</h4>
+          <div class="social-row">
+            <a href="https://www.facebook.com/ptechkhonkaen" target="_blank" rel="noopener noreferrer" class="social-btn fb" aria-label="Facebook">FB</a>
+            <a href="https://www.instagram.com/p.techkk/" target="_blank" rel="noopener noreferrer" class="social-btn ig" aria-label="Instagram">IG</a>
+            <a href="https://www.tiktok.com/@ptechkk" target="_blank" rel="noopener noreferrer" class="social-btn tt" aria-label="TikTok">TT</a>
+          </div>
+          <a href="https://maps.app.goo.gl/L2cqhoB7ZVJsXYyr9" target="_blank" rel="noopener noreferrer" class="map-link" data-i18n="footerMap">ดูแผนที่ Google Maps ↗</a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p data-i18n="footerCopyright">© 2569 วิทยาลัยเทคโนโลยีขอนแก่น (P.TECH). สงวนลิขสิทธิ์.</p>
+        <p class="muted-dark" data-i18n="footerSub">งานทะเบียนและวัดผล / ฝ่ายทรัพยากรบุคคล • จังหวัดขอนแก่น</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- On-Screen Official Document Preview Modal -->
+  <div id="doc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-toolbar">
+        <strong id="doc-modal-title" data-i18n="previewModalTitle">ตัวอย่างเอกสารราชการ (ขนาด A4)</strong>
+        <div class="modal-toolbar-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="modal-print-btn" data-i18n="btnPrintPdf">พิมพ์ / บันทึกเป็น PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="modal-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-doc-container"></div>
+    </div>
+  </div>
+
+  <!-- Print-Only Container -->
+  <div id="print-root" class="print-only" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
